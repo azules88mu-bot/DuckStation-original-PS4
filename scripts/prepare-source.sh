@@ -27,3 +27,4 @@ else
     git -C "$SRC" apply --whitespace=nowarn "$PATCH"
     echo "  DuckStation: PS4 patch applied"
 fi
+python3 "$HERE/patch-re2-campaigns.py"
