@@ -3418,7 +3418,7 @@ new file mode 100644
 index 00000000..3a597b0c
 --- /dev/null
 +++ b/src/util/ps4_input_source.cpp
-@@ -0,0 +1,443 @@
+@@ -0,0 +1,447 @@
 +#include "ps4_input_source.h"
 +#include "input_manager.h"
 +
@@ -3433,6 +3433,7 @@ index 00000000..3a597b0c
 +#include <orbis/UserService.h>
 +
 +#include <algorithm>
++#include <cmath>
 +#include <unistd.h>
 +
 +Log_SetChannel(PS4InputSource);
@@ -3481,7 +3482,11 @@ index 00000000..3a597b0c
 +
 +static float StickValue(u8 value)
 +{
-+  return std::clamp((static_cast<float>(value) - 128.0f) / 127.0f, -1.0f, 1.0f);
++  // Keep the full stick range, but make small movements less aggressive.
++  constexpr float RESPONSE_EXPONENT = 1.6f;
++  const float linear = std::clamp((static_cast<float>(value) - 128.0f) / 127.0f, -1.0f, 1.0f);
++  const float magnitude = std::abs(linear);
++  return std::copysign(std::pow(magnitude, RESPONSE_EXPONENT), linear);
 +}
 +
 +PS4InputSource::PS4InputSource() = default;
