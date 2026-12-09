@@ -4877,3 +4877,18 @@ diff --git a/src/core/fullscreen_ui.cpp b/src/core/fullscreen_ui.cpp
    {
      // nothing to edit..
      EndMenuButtons();
+
+diff --git a/src/core/fullscreen_ui.cpp b/src/core/fullscreen_ui.cpp
+--- a/src/core/fullscreen_ui.cpp
++++ b/src/core/fullscreen_ui.cpp
+@@ -3010,8 +3010,12 @@ void FullscreenUI::DrawSummarySettingsPage()
+   if (s_game_settings_entry)
+   {
+     if (MenuButton(FSUI_ICONSTR(ICON_FA_WINDOW_MAXIMIZE, "Title"), s_game_settings_entry->title.c_str(), true))
++#ifdef __PS4__
++      ShowToast(std::string(), s_game_settings_entry->title);
++#else
+       CopyTextToClipboard(FSUI_STR("Game title copied to clipboard."), s_game_settings_entry->title);
++#endif
+     if (MenuButton(FSUI_ICONSTR(ICON_FA_PAGER, "Serial"), s_game_settings_entry->serial.c_str(), true))
+       CopyTextToClipboard(FSUI_STR("Game serial copied to clipboard."), s_game_settings_entry->serial);
