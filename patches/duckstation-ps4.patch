@@ -3418,7 +3418,7 @@ new file mode 100644
 index 00000000..3a597b0c
 --- /dev/null
 +++ b/src/util/ps4_input_source.cpp
-@@ -0,0 +1,447 @@
+@@ -0,0 +1,448 @@
 +#include "ps4_input_source.h"
 +#include "input_manager.h"
 +
