@@ -3865,7 +3865,7 @@ index 00000000..3a597b0c
 +
 +std::unique_ptr<InputSource> InputSource::CreatePS4Source()
 +{
-+  return std::make_unique<PS4InputSource>();
++  return std::unique_ptr<InputSource>(new PS4InputSource());
 +}
 diff --git a/src/util/ps4_input_source.h b/src/util/ps4_input_source.h
 new file mode 100644
