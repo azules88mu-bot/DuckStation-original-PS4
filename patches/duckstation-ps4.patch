@@ -4854,7 +4854,7 @@ index 459a5f61..7e24424b 100644
 diff --git a/src/core/fullscreen_ui.cpp b/src/core/fullscreen_ui.cpp
 --- a/src/core/fullscreen_ui.cpp
 +++ b/src/core/fullscreen_ui.cpp
-@@ -3639,14 +3639,14 @@ void FullscreenUI::DrawControllerSettingsPage()
+@@ -3639,11 +3639,11 @@ void FullscreenUI::DrawControllerSettingsPage()
    if (IsEditingGameSettings(bsi))
    {
      if (DrawToggleSetting(bsi, FSUI_ICONSTR(ICON_FA_COG, "Per-Game Configuration"),
@@ -4881,7 +4881,7 @@ diff --git a/src/core/fullscreen_ui.cpp b/src/core/fullscreen_ui.cpp
 diff --git a/src/core/fullscreen_ui.cpp b/src/core/fullscreen_ui.cpp
 --- a/src/core/fullscreen_ui.cpp
 +++ b/src/core/fullscreen_ui.cpp
-@@ -3010,8 +3010,12 @@ void FullscreenUI::DrawSummarySettingsPage()
+@@ -3010,6 +3010,10 @@ void FullscreenUI::DrawSummarySettingsPage()
    if (s_game_settings_entry)
    {
      if (MenuButton(FSUI_ICONSTR(ICON_FA_WINDOW_MAXIMIZE, "Title"), s_game_settings_entry->title.c_str(), true))
