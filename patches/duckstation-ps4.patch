@@ -3483,7 +3483,7 @@ index 00000000..3a597b0c
 +static float StickValue(u8 value)
 +{
 +  // Keep the full stick range, but make small movements less aggressive.
-+  constexpr float RESPONSE_EXPONENT = 2.2f;
++  constexpr float RESPONSE_EXPONENT = 2.8f;
 +  const float linear = std::clamp((static_cast<float>(value) - 128.0f) / 127.0f, -1.0f, 1.0f);
 +  const float magnitude = std::abs(linear);
 +  return std::copysign(std::pow(magnitude, RESPONSE_EXPONENT), linear);
