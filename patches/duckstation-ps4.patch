@@ -4892,3 +4892,19 @@ diff --git a/src/core/fullscreen_ui.cpp b/src/core/fullscreen_ui.cpp
 +#endif
      if (MenuButton(FSUI_ICONSTR(ICON_FA_PAGER, "Serial"), s_game_settings_entry->serial.c_str(), true))
        CopyTextToClipboard(FSUI_STR("Game serial copied to clipboard."), s_game_settings_entry->serial);
+
+diff --git a/src/core/fullscreen_ui.cpp b/src/core/fullscreen_ui.cpp
+--- a/src/core/fullscreen_ui.cpp
++++ b/src/core/fullscreen_ui.cpp
+@@ -3631,6 +3631,13 @@ void FullscreenUI::DrawControllerSettingsPage()
+   SettingsInterface* bsi = GetEditingSettingsInterface();
+   const bool game_settings = IsEditingGameSettings(bsi);
+ 
++  if (game_settings && !bsi->ContainsValue("ControllerPorts", "UseGameSettingsForController") &&
++      bsi->GetBoolValue("Pad", "UseGameSettingsForController", false))
++  {
++    bsi->SetBoolValue("ControllerPorts", "UseGameSettingsForController", true);
++    SetSettingsChanged(bsi);
++  }
++
+   MenuHeading(FSUI_CSTR("Configuration"));
