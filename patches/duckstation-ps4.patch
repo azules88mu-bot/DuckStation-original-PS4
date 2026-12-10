@@ -4908,3 +4908,28 @@ diff --git a/src/core/fullscreen_ui.cpp b/src/core/fullscreen_ui.cpp
 +  }
 +
    MenuHeading(FSUI_CSTR("Configuration"));
+
+diff --git a/src/core/analog_controller.cpp b/src/core/analog_controller.cpp
+--- a/src/core/analog_controller.cpp
++++ b/src/core/analog_controller.cpp
+@@ -886,7 +886,8 @@ void AnalogController::LoadSettings(SettingsInterface& si, const char* section)
+   Controller::LoadSettings(si, section);
+   m_force_analog_on_reset = si.GetBoolValue(section, "ForceAnalogOnReset", true);
+   m_analog_dpad_in_digital_mode = si.GetBoolValue(section, "AnalogDPadInDigitalMode", true);
+-  m_analog_deadzone = std::clamp(si.GetFloatValue(section, "AnalogDeadzone", DEFAULT_STICK_DEADZONE), 0.0f, 1.0f);
++  // The PS4 port delivers raw stick movement; do not discard any part of it.
++  m_analog_deadzone = 0.0f;
+   m_analog_sensitivity =
+     std::clamp(si.GetFloatValue(section, "AnalogSensitivity", DEFAULT_STICK_SENSITIVITY), 0.01f, 3.0f);
+   m_button_deadzone = std::clamp(si.GetFloatValue(section, "ButtonDeadzone", DEFAULT_BUTTON_DEADZONE), 0.01f, 1.0f);
+diff --git a/src/core/analog_joystick.cpp b/src/core/analog_joystick.cpp
+--- a/src/core/analog_joystick.cpp
++++ b/src/core/analog_joystick.cpp
+@@ -417,7 +417,8 @@ void AnalogJoystick::LoadSettings(SettingsInterface& si, const char* section)
+ {
+   Controller::LoadSettings(si, section);
+-  m_analog_deadzone = std::clamp(si.GetFloatValue(section, "AnalogDeadzone", DEFAULT_STICK_DEADZONE), 0.0f, 1.0f);
++  // The PS4 port delivers raw stick movement; do not discard any part of it.
++  m_analog_deadzone = 0.0f;
+   m_analog_sensitivity =
+     std::clamp(si.GetFloatValue(section, "AnalogSensitivity", DEFAULT_STICK_SENSITIVITY), 0.01f, 3.0f);
