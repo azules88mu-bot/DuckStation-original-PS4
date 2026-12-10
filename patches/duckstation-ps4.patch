@@ -4925,7 +4925,7 @@ diff --git a/src/core/analog_controller.cpp b/src/core/analog_controller.cpp
 diff --git a/src/core/analog_joystick.cpp b/src/core/analog_joystick.cpp
 --- a/src/core/analog_joystick.cpp
 +++ b/src/core/analog_joystick.cpp
-@@ -417,7 +417,8 @@ void AnalogJoystick::LoadSettings(SettingsInterface& si, const char* section)
+@@ -417,5 +417,6 @@ void AnalogJoystick::LoadSettings(SettingsInterface& si, const char* section)
  {
    Controller::LoadSettings(si, section);
 -  m_analog_deadzone = std::clamp(si.GetFloatValue(section, "AnalogDeadzone", DEFAULT_STICK_DEADZONE), 0.0f, 1.0f);
