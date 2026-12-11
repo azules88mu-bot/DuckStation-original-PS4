@@ -3482,10 +3482,10 @@ index 00000000..3a597b0c
 +
 +static float StickValue(u8 value)
 +{
-+  // Smooth progressive response: gentle near center, increasingly responsive toward the edge.
++  // Boost the initial stick response while preserving the full-scale endpoint.
 +  const float linear = std::clamp((static_cast<float>(value) - 128.0f) / 127.0f, -1.0f, 1.0f);
 +  const float magnitude = std::abs(linear);
-+  const float progressive = (0.75f * magnitude) + (0.25f * magnitude * magnitude * magnitude);
++  const float progressive = magnitude * (1.5f - 0.5f * magnitude);
 +  return std::copysign(progressive, linear);
 +}
 +
